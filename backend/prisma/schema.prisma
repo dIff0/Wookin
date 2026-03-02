@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+// --- TUS TABLAS ---
+
+model User {
+  id        Int        @id @default(autoincrement())
+  nombre    String
+  email     String     @unique
+  password  String
+  proyectos Proyecto[]
+}
+
+model Proyecto {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  descripcion String?
+  creadoPorId Int
+  creador     User     @relation(fields: [creadoPorId], references: [id])
+  tickets     Ticket[]
+}
+
+model Ticket {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  descripcion String?
+  estado      String   @default("TODO")
+  proyectoId  Int
+  proyecto    Proyecto @relation(fields: [proyectoId], references: [id])
+}
